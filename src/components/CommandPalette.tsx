@@ -48,14 +48,18 @@ export function CommandPalette() {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      setQuery('');
-      setActive(0);
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => inputRef.current?.focus(), 20);
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!open) return undefined;
+    setQuery('');
+    setActive(0);
+    // lock scroll only while open and restore whatever was there before —
+    // unconditionally clearing it on mount/close broke the intro's scroll lock
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open]);
 
   useEffect(() => { setActive(0); }, [query]);
@@ -114,7 +118,7 @@ export function CommandPalette() {
 
         {/* footer */}
         <div className="flex items-center justify-between border-t border-emerald-300/15 px-4 py-2.5 text-[9px] uppercase tracking-[.14em] text-emerald-100/35">
-          <span>tonrax // command palette</span>
+          <span>untr4ced // command palette</span>
           <span>↑↓ {ru ? 'выбор' : 'navigate'} · ↵ {ru ? 'запуск' : 'run'} · esc {ru ? 'закрыть' : 'close'}</span>
         </div>
       </div>

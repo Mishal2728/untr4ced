@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronDown, Code2, Globe2, LockKeyhole, Network, Rocket, Server, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowRight, ChevronDown, Code2, Globe2, LockKeyhole, Network, Server, ShieldCheck, Workflow } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'wouter';
 
@@ -27,12 +27,12 @@ const slug = (s: string) =>
 export default function Services() {
   const { language } = useLanguage();
   const [open, setOpen] = useState<number | null>(null);
-  const copy = language === 'ru' ? { eyebrow: 'Что мы делаем / Услуги', title1: 'Создаём следующий', title2: 'этап вашего развития.', subtitle: 'От хостинга и частных сетей до внутренних приложений — объединяем инженерию, безопасность и удобство для развития бизнеса.', ready: 'Готовы к запуску?', cta: 'Запланировать консультацию' } : { eyebrow: 'What we do / Services', title1: 'Build the next', title2: 'version of you.', subtitle: 'From hosting and private networks to internal applications, we combine engineering, security, and usability for growing businesses.', ready: 'Ready to launch?', cta: 'Schedule Consultation' };
+  const copy = language === 'ru' ? { eyebrow: 'Что мы делаем / Услуги', title1: 'Создаём следующий', title2: 'этап вашего развития.', subtitle: 'От хостинга и частных сетей до внутренних приложений — объединяем инженерию, безопасность и удобство для развития бизнеса.' } : { eyebrow: 'What we do / Services', title1: 'Build the next', title2: 'version of you.', subtitle: 'From hosting and private networks to internal applications, we combine engineering, security, and usability for growing businesses.' };
 
   return (
     <div className="relative min-h-screen bg-transparent text-white selection:bg-blue-500/30"><Starfield /><CursorDot /><Navigation /><main className="relative z-10 pt-20">
       <section className="mx-auto max-w-[1600px] px-6 py-32 md:px-12 md:py-48"><FadeIn><div className="mb-6 flex items-center gap-4"><Prompt cmd="./services --all" /><span className="font-mono text-[10px] uppercase tracking-[0.3em] text-orange-400/60">{copy.eyebrow}</span></div><h1 className="text-fluid-h1 max-w-5xl font-bold tracking-tighter"><GlitchText>{copy.title1}</GlitchText><br /><span className="bg-gradient-to-r from-white via-gray-300 to-gray-600 bg-clip-text text-transparent">{copy.title2}</span></h1><p className="measure text-body-soft mt-10 font-serif text-xl leading-relaxed md:text-2xl">{copy.subtitle}</p></FadeIn></section>
-      <section className="border-t border-white/5 bg-black/50 py-32 backdrop-blur-md md:py-40"><div className="mx-auto max-w-5xl px-6 md:px-12"><FadeIn><div className="overflow-hidden border border-emerald-300/20 bg-[#030504] font-mono">
+      <section className="border-t border-white/5 bg-black/50 pb-10 pt-32 backdrop-blur-md md:pb-12 md:pt-40"><div className="mx-auto max-w-5xl px-6 md:px-12"><FadeIn><div className="overflow-hidden border border-emerald-300/20 bg-[#030504] font-mono">
         {services.map((service, index) => {
           const num = String(index + 1).padStart(2, '0');
           const isOpen = open === index;
@@ -72,7 +72,7 @@ export default function Services() {
                   </ul>
 
                   <div className="flex flex-wrap items-center gap-3 border-t border-emerald-300/10 pt-4">
-                    <span className="text-xs text-emerald-300/80"><span className="text-emerald-100/40">$ </span>tonrax {cmd} <span className="text-orange-300/80">--deploy</span></span>
+                    <span className="text-xs text-emerald-300/80"><span className="text-emerald-100/40">$ </span>untr4ced {cmd} <span className="text-orange-300/80">--deploy</span></span>
                     <Link href="/contact" className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[.16em] text-emerald-200 transition-colors hover:text-white">run<ArrowRight className="h-3.5 w-3.5" /></Link>
                   </div>
                 </div>
@@ -81,7 +81,6 @@ export default function Services() {
           );
         })}
       </div></FadeIn></div></section>
-      <section className="border-t border-white/5 bg-black/50 py-32 text-center backdrop-blur-md md:py-40"><div className="mx-auto max-w-[1600px] px-6 md:px-12"><FadeIn><Rocket className="mx-auto mb-6 h-8 w-8 text-orange-400" /><h2 className="text-fluid-h2-lg mb-8 font-bold tracking-tight text-orange-200 text-glow-crimson"><GlitchText>{copy.ready}</GlitchText></h2><Link href="/contact" className="btn-cta inline-flex items-center gap-3 rounded-full border border-white/20 px-8 py-4 font-mono text-sm uppercase tracking-widest hover:bg-orange-300 hover:text-black">{copy.cta}<ArrowRight className="h-4 w-4" /></Link></FadeIn></div></section>
     </main></div>
   );
 }

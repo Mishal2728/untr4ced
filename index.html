@@ -3,29 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#010103" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:" />
-    <title>Tonrax</title>
-    <link rel="icon" href="src/pages/logo/64x64nb.png" type="image/png" />
-    <meta name="description" content="Tonrax — Web Development & Hosting Solutions" />
+    <meta name="color-scheme" content="dark" />
+
+    <!--seo:start-->
+    <title>untr4ced — Web Development, Hosting &amp; Private Infrastructure</title>
+    <meta name="description" content="untr4ced builds fast, secure websites and runs private hosting, onion services, VPNs, proxies and automation for teams who want control of their stack." />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Tonrax — Web Development & Hosting Solutions" />
-    <meta property="og:description" content="Tonrax — Web Development & Hosting Solutions" />
+    <link rel="canonical" href="https://untr4ced.com/" />
+    <meta property="og:title" content="untr4ced — Web Development, Hosting &amp; Private Infrastructure" />
+    <meta property="og:description" content="untr4ced builds fast, secure websites and runs private hosting, onion services, VPNs, proxies and automation for teams who want control of their stack." />
+    <meta property="og:url" content="https://untr4ced.com/" />
+    <meta name="twitter:title" content="untr4ced — Web Development, Hosting &amp; Private Infrastructure" />
+    <meta name="twitter:description" content="untr4ced builds fast, secure websites and runs private hosting, onion services, VPNs, proxies and automation for teams who want control of their stack." />
+    <!--seo:end-->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="untr4ced" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:image" content="https://untr4ced.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="untr4ced — Stay untr4ced. Web development, hosting and private infrastructure." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tonrax — Web Development & Hosting Solutions" />
-    <meta name="twitter:description" content="Tonrax — Web Development & Hosting Solutions" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;700;800&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet" />
+    <meta name="twitter:image" content="https://untr4ced.com/og-image.png" />
+    <meta name="twitter:image:alt" content="untr4ced — Stay untr4ced. Web development, hosting and private infrastructure." />
+
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "untr4ced",
+        "url": "https://untr4ced.com/",
+        "logo": "https://untr4ced.com/icon-512.png",
+        "image": "https://untr4ced.com/og-image.png",
+        "email": "hello@untr4ced.com",
+        "slogan": "Stay untr4ced.",
+        "description": "Web development, hosting and private infrastructure.",
+        "sameAs": ["https://www.instagram.com/root.notfound"],
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website development" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hosting and servers" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Onion services" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "VPN, proxies and private networks" } }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <noscript><p style="font-family:monospace;color:#ddd;background:#010103;padding:24px">untr4ced needs JavaScript for this interactive site. Email us: hello@untr4ced.com</p></noscript>
     <div id="root"></div>
-    <div id="file-guide" hidden>
-      <div class="guide-card"><div class="guide-kicker">Tonrax — Web Development & Hosting Solutions</div><h1>Tonrax</h1><p>Web Development & Hosting Solutions</p><button onclick="window.location.href='START-WEBSITE.bat'">Start website automatically</button><p class="guide-small">If Windows blocks the button, double-click <strong>START-WEBSITE.bat</strong>.</p></div>
-    </div>
-    <style>#file-guide[hidden]{display:none}#file-guide{min-height:100vh;display:grid;place-items:center;padding:24px;color:#f7f7f8;background:#020203;font-family:Arial,sans-serif}.guide-card{width:min(560px,100%);padding:42px;border:1px solid #25252a;background:rgba(255,255,255,.035)}.guide-kicker{color:#8db5ff;font:11px monospace}.guide-card h1{font-size:58px}.guide-card button{padding:15px 20px;background:#fff;border:0}</style>
-    <script>if(window.location.protocol==='file:'){document.getElementById('file-guide').hidden=false}</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

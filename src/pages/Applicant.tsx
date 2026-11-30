@@ -138,7 +138,7 @@ export default function Applicant() {
                     <Check className="h-6 w-6" />
                   </div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-emerald-300">{copy.successEyebrow}</p>
-                  <h2 className="mt-4 text-fluid-h2-lg font-bold">{copy.successTitle}</h2>
+                  <h2 className="mt-4 text-fluid-h2-lg font-bold"><GlitchText>{copy.successTitle}</GlitchText></h2>
                   <p className="mt-5 max-w-md text-base normal-case leading-relaxed text-gray-400">{copy.successText}</p>
                   <button type="button" onClick={() => setLocation('/')} className="btn-cta group mt-10 inline-flex w-fit items-center gap-3 rounded-full border border-white/20 px-8 py-3.5 font-mono text-sm uppercase tracking-widest hover:bg-orange-300 hover:text-black">
                     {copy.backHome}<ArrowRight className="h-4 w-4" />

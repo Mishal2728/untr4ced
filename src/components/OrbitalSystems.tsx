@@ -98,7 +98,7 @@ export function OrbitalSystems({
                 >
                   {/* device brand bar */}
                   <div className="mb-2 flex items-center justify-between px-1 font-mono text-[8px] uppercase tracking-[0.22em] text-white/40">
-                    <span>TONRAX</span>
+                    <span>UNTR4CED</span>
                     <span className="text-orange-400/80">
                       ↯ orbit {String(i + 1).padStart(2, "0")}
                     </span>

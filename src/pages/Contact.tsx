@@ -42,7 +42,7 @@ export default function Contact() {
   };
 
   const details = [
-    { label: ru ? 'Почта' : 'Email', value: 'hello@tonrax.com' },
+    { label: ru ? 'Почта' : 'Email', value: 'hello@untr4ced.com' },
     { label: ru ? 'Телефон' : 'Phone', value: '+7 (988) 532-1121' },
     { label: ru ? 'База' : 'Base', value: ru ? 'Глобально · удалённо' : 'Global · Remote' },
   ];
@@ -111,7 +111,7 @@ export default function Contact() {
                   </div>
                 )}
 
-                <div aria-hidden="true" className="absolute -left-[10000px]"><input name="website" value={formData.website} onChange={handleChange} tabIndex={-1} /></div>
+                <div aria-hidden="true" className="absolute -left-[10000px]"><input name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" /></div>
 
                 <div className="space-y-9">
                   <div className="grid gap-9 sm:grid-cols-2">

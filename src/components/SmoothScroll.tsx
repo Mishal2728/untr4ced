@@ -1,11 +1,16 @@
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { useLocation } from 'wouter';
 
 /**
  * Enables Lenis smooth scrolling across the site while respecting
  * reduced-motion preferences and resetting scroll on route changes.
  */
+let activeLenis: Lenis | null = null;
+/** Current Lenis instance (null when smooth scrolling is disabled). */
+export const getLenis = () => activeLenis;
+
 export function SmoothScroll() {
   const [location] = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
@@ -15,10 +20,15 @@ export function SmoothScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      lerp: 0.08,
       smoothWheel: true,
+      wheelMultiplier: 1,
+      anchors: true,
+      allowNestedScroll: true,
+      stopInertiaOnNavigate: true,
     });
     lenisRef.current = lenis;
+    activeLenis = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -31,6 +41,7 @@ export function SmoothScroll() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
+      if (activeLenis === lenis) activeLenis = null;
     };
   }, []);
 

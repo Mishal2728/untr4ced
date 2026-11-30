@@ -5,7 +5,7 @@ import { TerminalSquare, X } from 'lucide-react';
 type Entry = { kind: 'in' | 'out' | 'sys'; text: string };
 
 const BANNER: Entry[] = [
-  { kind: 'sys', text: 'TONRAX SECURE SHELL v2.6' },
+  { kind: 'sys', text: 'UNTR4CED SECURE SHELL v2.6' },
   { kind: 'out', text: 'type "help" for commands · "sys" for full site readout' },
 ];
 
@@ -22,7 +22,7 @@ const ROUTES: Record<string, string> = {
 // --- site data, exposed through the shell -----------------------------------
 const SERVICES = [
   'onion-service        private tor onion endpoint',
-  'crypto-node          customer-controlled full node',
+  'crypto-service       customer-controlled full node',
   'hosting              privacy-minded hosting & servers',
   'vpn-tunnel           private vpn for company & home',
   'proxy                business proxy infrastructure',
@@ -39,18 +39,18 @@ const PRICING = [
 ];
 
 const CONTACT = [
-  'email    hello@tonrax.com',
+  'email    hello@untr4ced.com',
   'phone    +7 (988) 532-1121',
   'base     global · remote',
   'social   instagram.com/root.notfound',
   'pgp      0x9F2A·4C11·EDe7',
-  'tor      tonrax7f3a.onion',
+  'tor      untr4ced7f3a.onion',
 ];
 
 const ABOUT = [
-  'TONRAX — web development & privacy-minded hosting.',
+  'UNTR4CED — web development & privacy-minded hosting.',
   'We design fast, resilient digital systems: sites, apps,',
-  'onion services, crypto nodes, vpn, proxy & automation.',
+  'onion services, crypto services, vpn, proxy & automation.',
   'stack: react · typescript · go · tailwind',
   'crew:  global, remote, async by default',
 ];
@@ -112,7 +112,7 @@ export function Terminal() {
     }
     if (cmd === 'about') { out(ABOUT); return; }
     if (cmd === 'whoami') {
-      out(['anon@tonrax · clearance: GUEST · channel: ENCRYPTED', 'tip: type "sys" for the full readout']);
+      out(['anon@untr4ced · clearance: GUEST · channel: ENCRYPTED', 'tip: type "sys" for the full readout']);
       return;
     }
     if (cmd === 'services' || cmd === 'services --list') {
@@ -120,7 +120,7 @@ export function Terminal() {
       return;
     }
     if (cmd === 'pricing' || cmd === 'plans') {
-      out(['PRICING // tiers', ...PRICING.map((p) => '  ' + p), 'run: cd pricing']);
+      out(['PRICING // website projects', ...PRICING.map((p) => '  ' + p), 'note: these prices cover websites only.', '      other services → contact us for a quote.', 'run: cd pricing | cd contact']);
       return;
     }
     if (cmd === 'contact') {
@@ -133,12 +133,12 @@ export function Terminal() {
     }
     if (cmd === 'sys' || cmd === 'info' || cmd === 'neofetch') {
       push([
-        { kind: 'sys', text: '┌─ TONRAX // SYSTEM READOUT ────────────────' },
-        { kind: 'out', text: 'host......... tonrax.secure.node' },
+        { kind: 'sys', text: '┌─ UNTR4CED // SYSTEM READOUT ────────────────' },
+        { kind: 'out', text: 'host......... untr4ced.secure.node' },
         { kind: 'out', text: 'status....... ONLINE · TOR · AES-256' },
         { kind: 'out', text: `services..... ${SERVICES.length} active` },
         { kind: 'out', text: 'tiers........ signal $159 · core $459 · orbit $859' },
-        { kind: 'out', text: 'contact...... hello@tonrax.com' },
+        { kind: 'out', text: 'contact...... hello@untr4ced.com' },
         { kind: 'out', text: 'routes....... ' + Object.keys(ROUTES).map((r) => '/' + (r === 'home' ? '' : r)).join(' ') },
         { kind: 'out', text: 'stack........ react · typescript · go · tailwind' },
         { kind: 'sys', text: '└───────────────────────────────────────────' },
@@ -193,19 +193,19 @@ export function Terminal() {
             <div className="term-dots" aria-hidden="true">
               <i className="bg-red-400/80" /><i className="bg-yellow-300/80" /><i className="bg-emerald-300/80" />
             </div>
-            <span className="term-title">anon@tonrax — secure shell</span>
+            <span className="term-title">anon@untr4ced — secure shell</span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close"><X className="h-3.5 w-3.5" /></button>
           </div>
           <div className="term-body" ref={bodyRef}>
             {history.map((e, i) => (
               <div key={i} className={`term-row term-${e.kind}`}>
-                {e.kind === 'in' && <span className="term-ps">anon@tonrax:~$ </span>}
+                {e.kind === 'in' && <span className="term-ps">anon@untr4ced:~$ </span>}
                 <span>{e.text}</span>
               </div>
             ))}
           </div>
           <form className="term-input" onSubmit={onSubmit}>
-            <span className="term-ps">anon@tonrax:~$</span>
+            <span className="term-ps">anon@untr4ced:~$</span>
             <input
               ref={inputRef}
               value={value}

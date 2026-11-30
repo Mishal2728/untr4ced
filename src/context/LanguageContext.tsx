@@ -13,12 +13,12 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en';
-    const saved = window.localStorage.getItem('tonrax-language');
+    const saved = window.localStorage.getItem('untr4ced-language');
     return saved === 'ru' ? 'ru' : 'en';
   });
 
   useEffect(() => {
-    window.localStorage.setItem('tonrax-language', language);
+    window.localStorage.setItem('untr4ced-language', language);
   }, [language]);
 
   const value = useMemo(

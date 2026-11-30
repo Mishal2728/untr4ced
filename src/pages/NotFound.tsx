@@ -31,7 +31,7 @@ export default function NotFound() {
         </p>
 
         <div className="mt-6 inline-block border border-red-400/20 bg-black/60 px-5 py-3 font-mono text-xs tracking-widest text-red-300/80">
-          <span className="text-red-300/50">ops@tonrax:~$</span>{' '}
+          <span className="text-red-300/50">ops@untr4ced:~$</span>{' '}
           {ru ? 'маршрут не найден' : 'route not found'}
         </div>
 

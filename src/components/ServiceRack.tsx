@@ -73,7 +73,7 @@ export function ServiceRack({
         <div className="rack-3d w-full max-w-[420px]">
           {/* top cap */}
           <div className="flex items-center justify-between border border-emerald-300/30 bg-[#0a0f0d] px-4 py-2 font-mono text-[9px] uppercase tracking-[.18em] text-emerald-300/70">
-            <span>TONRAX // RACK-01</span>
+            <span>UNTR4CED // RACK-01</span>
             <span className="inline-flex items-center gap-1.5">
               <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
               {ru ? 'ПИТАНИЕ' : 'PWR'}

@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 
 import { Prompt, GlitchText } from '@/components/BlackIce';
+import { getLenis } from '@/components/SmoothScroll';
 
 type Card = { icon: ReactNode; title: string; text: string };
 
@@ -18,23 +19,55 @@ export function CapabilitiesScroll({
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const idx = Number((e.target as HTMLElement).dataset.index);
-            if (!Number.isNaN(idx)) setActive(idx);
-          }
-        });
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
-    );
-    refs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const lockRef = useRef<number | null>(null); // index forced by a click while scrolling to it
+  const lockTimer = useRef<number | undefined>(undefined);
 
-  const scrollTo = (i: number) => refs.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Pick the card under the viewport's centre line (or the nearest one) on every scroll frame.
+  // Reads refs at run time, so it keeps working after language switches re-create the cards.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (lockRef.current !== null) return;
+      const line = window.innerHeight / 2;
+      let best = -1;
+      let bestDist = Infinity;
+      refs.current.forEach((el, i) => {
+        if (!el || !el.isConnected) return;
+        const r = el.getBoundingClientRect();
+        const dist = line < r.top ? r.top - line : line > r.bottom ? line - r.bottom : 0;
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      if (best >= 0) setActive((prev) => (prev === best ? prev : best));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      window.clearTimeout(lockTimer.current);
+    };
+  }, [cards.length]);
+
+  const scrollTo = (i: number) => {
+    const el = refs.current[i];
+    if (!el) return;
+    setActive(i);
+    lockRef.current = i;
+    window.clearTimeout(lockTimer.current);
+    const release = () => { lockRef.current = null; window.clearTimeout(lockTimer.current); };
+    lockTimer.current = window.setTimeout(release, 1600); // failsafe
+    const lenis = getLenis();
+    if (lenis) {
+      const offset = -Math.max(0, (window.innerHeight - el.offsetHeight) / 2);
+      lenis.scrollTo(el, { offset, duration: 1.1, onComplete: release });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
 
   return (
     <section id="services" className="border-t border-white/5 bg-black/50 py-28 backdrop-blur-md md:py-36">
@@ -54,6 +87,7 @@ export function CapabilitiesScroll({
                 key={c.title}
                 type="button"
                 onClick={() => scrollTo(i)}
+                aria-current={active === i ? 'true' : undefined}
                 className={`flex w-full items-center gap-4 py-2 text-left transition-colors ${active === i ? 'text-emerald-300' : 'text-gray-600 hover:text-gray-400'}`}
               >
                 <span className="font-mono text-[11px] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
